@@ -1,6 +1,6 @@
 
--- DANHTINH HUB V5 | UI ONLY
--- Delta Mobile / Roblox Lua
+-- DANHTINH HUB V5.1 | UI ONLY
+-- Delta Mobile | Premium Purple
 
 local CoreGui = game:GetService("CoreGui")
 local UIS = game:GetService("UserInputService")
@@ -8,23 +8,25 @@ local UIS = game:GetService("UserInputService")
 local old = CoreGui:FindFirstChild("DANHTINH_V5")
 if old then old:Destroy() end
 
+local purple = Color3.fromRGB(135,35,240)
+local dark = Color3.fromRGB(13,9,21)
+local panel = Color3.fromRGB(25,17,36)
+local white = Color3.fromRGB(235,225,250)
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "DANHTINH_V5"
 gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
 gui.Parent = CoreGui
 
-local purple = Color3.fromRGB(135, 35, 240)
-local dark = Color3.fromRGB(13, 9, 21)
-local panel = Color3.fromRGB(25, 17, 36)
-local white = Color3.fromRGB(235, 225, 250)
-
 local main = Instance.new("Frame")
+main.Name = "Main"
 main.Size = UDim2.new(.94,0,.78,0)
 main.Position = UDim2.new(.03,0,.11,0)
 main.BackgroundColor3 = dark
 main.BorderSizePixel = 0
 main.Parent = gui
+
 Instance.new("UICorner",main).CornerRadius = UDim.new(0,14)
 
 local stroke = Instance.new("UIStroke",main)
@@ -41,7 +43,7 @@ local title = Instance.new("TextLabel",header)
 title.Size = UDim2.new(1,-100,1,0)
 title.Position = UDim2.fromOffset(15,0)
 title.BackgroundTransparency = 1
-title.Text = "👑 danhthinhdeptrai | Premium"
+title.Text = "DANHTINH HUB | Premium"
 title.TextColor3 = Color3.fromRGB(210,155,255)
 title.TextSize = 18
 title.Font = Enum.Font.GothamBold
@@ -54,7 +56,31 @@ close.Text = "×"
 close.TextSize = 25
 close.TextColor3 = white
 close.BackgroundColor3 = purple
+close.Font = Enum.Font.GothamBold
 Instance.new("UICorner",close).CornerRadius = UDim.new(0,9)
+
+-- REOPEN BUTTON
+local reopen = Instance.new("TextButton",gui)
+reopen.Name = "ReopenButton"
+reopen.Size = UDim2.fromOffset(55,55)
+reopen.Position = UDim2.new(0,15,.5,-27)
+reopen.BackgroundColor3 = purple
+reopen.Text = "DH"
+reopen.TextColor3 = white
+reopen.TextSize = 18
+reopen.Font = Enum.Font.GothamBold
+reopen.Visible = false
+Instance.new("UICorner",reopen).CornerRadius = UDim.new(1,0)
+
+close.MouseButton1Click:Connect(function()
+ main.Visible = false
+ reopen.Visible = true
+end)
+
+reopen.MouseButton1Click:Connect(function()
+ main.Visible = true
+ reopen.Visible = false
+end)
 
 -- SIDEBAR
 local sidebar = Instance.new("ScrollingFrame",main)
@@ -72,6 +98,10 @@ local sidePad = Instance.new("UIPadding",sidebar)
 sidePad.PaddingTop = UDim.new(0,10)
 sidePad.PaddingLeft = UDim.new(0,5)
 sidePad.PaddingRight = UDim.new(0,5)
+
+sideLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+ sidebar.CanvasSize = UDim2.new(0,0,0,sideLayout.AbsoluteContentSize.Y+20)
+end)
 
 -- CONTENT
 local content = Instance.new("ScrollingFrame",main)
@@ -113,6 +143,7 @@ local function section(name)
  Instance.new("UICorner",t).CornerRadius = UDim.new(0,7)
 end
 
+-- VISUAL SWITCHES ONLY
 local function toggle(name)
  local row = Instance.new("Frame",content)
  row.Size = UDim2.new(1,0,0,38)
@@ -136,6 +167,7 @@ local function toggle(name)
  btn.Text = "OFF"
  btn.TextColor3 = white
  btn.TextSize = 9
+ btn.Font = Enum.Font.GothamBold
  Instance.new("UICorner",btn).CornerRadius = UDim.new(1,0)
 
  local state = false
@@ -148,6 +180,7 @@ end
 
 local function showTab(name)
  clear()
+ content.CanvasPosition = Vector2.new(0,0)
 
  section("✦  "..name.."  |  UI PREVIEW")
 
@@ -198,28 +231,33 @@ local function showTab(name)
 
  elseif name == "Settings" then
   section("Interface Settings")
-  toggle("UI Toggle")
   toggle("Show notifications")
   toggle("Compact mode")
+  toggle("Visual effects")
 
  elseif name == "About" then
   section("DANHTINH HUB")
   toggle("Premium UI")
-  toggle("Version 5.0")
+  toggle("Version 5.1")
  end
 end
 
 local tabs = {
- "⌂  Main","⚔  Combat","🏃  Movement",
- "♧  Auto Farm","♦  Teleport","⚙  Misc",
- "☷  Settings","ⓘ  About"
+ {"⌂ Main","Main"},
+ {"⚔ Combat","Combat"},
+ {"🏃 Movement","Movement"},
+ {"♧ Auto Farm","Auto Farm"},
+ {"♦ Teleport","Teleport"},
+ {"⚙ Misc","Misc"},
+ {"☷ Settings","Settings"},
+ {"ⓘ About","About"}
 }
 
-for _,name in ipairs(tabs) do
+for _,data in ipairs(tabs) do
  local b = Instance.new("TextButton",sidebar)
  b.Size = UDim2.new(1,0,0,42)
  b.BackgroundColor3 = panel
- b.Text = name
+ b.Text = data[1]
  b.TextColor3 = white
  b.TextSize = 12
  b.Font = Enum.Font.GothamBold
@@ -232,7 +270,7 @@ for _,name in ipairs(tabs) do
    end
   end
   b.BackgroundColor3 = purple
-  showTab(name:match("%s+(.+)") or name)
+  showTab(data[2])
  end)
 end
 
@@ -269,8 +307,4 @@ UIS.InputEnded:Connect(function(input)
  end
 end)
 
-close.MouseButton1Click:Connect(function()
- gui:Destroy()
-end)
-
-print("DANHTINH HUB V5 loaded")
+print("DANHTINH HUB V5.1 loaded")
