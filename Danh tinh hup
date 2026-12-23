@@ -1,310 +1,419 @@
 
--- DANHTINH HUB V5.1 | UI ONLY
--- Delta Mobile | Premium Purple
+-- DANHTINH HUB V5.2
+-- UI ONLY | Delta Mobile
+-- X = Thu nhỏ | DH = Mở lại
 
-local CoreGui = game:GetService("CoreGui")
+local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
 
-local old = CoreGui:FindFirstChild("DANHTINH_V5")
-if old then old:Destroy() end
+local player = Players.LocalPlayer
 
-local purple = Color3.fromRGB(135,35,240)
-local dark = Color3.fromRGB(13,9,21)
-local panel = Color3.fromRGB(25,17,36)
-local white = Color3.fromRGB(235,225,250)
+-- Xóa giao diện cũ nếu chạy lại script
+pcall(function()
+    local old = CoreGui:FindFirstChild("DANHTINH_V52")
+    if old then old:Destroy() end
+end)
 
+-- Tạo ScreenGui
 local gui = Instance.new("ScreenGui")
-gui.Name = "DANHTINH_V5"
+gui.Name = "DANHTINH_V52"
 gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
-gui.Parent = CoreGui
 
+local success = pcall(function()
+    gui.Parent = CoreGui
+end)
+
+if not success then
+    gui.Parent = player:WaitForChild("PlayerGui")
+end
+
+-- Hàm tạo góc bo
+local function corner(obj, radius)
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, radius or 8)
+    c.Parent = obj
+end
+
+-- Hàm tạo viền
+local function stroke(obj, color, thickness)
+    local s = Instance.new("UIStroke")
+    s.Color = color or Color3.fromRGB(130, 70, 255)
+    s.Thickness = thickness or 1
+    s.Parent = obj
+end
+
+-- MÀU
+local purple = Color3.fromRGB(145, 75, 255)
+local dark = Color3.fromRGB(18, 18, 25)
+local panel = Color3.fromRGB(27, 27, 38)
+local white = Color3.fromRGB(245, 245, 255)
+local gray = Color3.fromRGB(160, 160, 175)
+
+-- MENU CHÍNH
 local main = Instance.new("Frame")
 main.Name = "Main"
-main.Size = UDim2.new(.94,0,.78,0)
-main.Position = UDim2.new(.03,0,.11,0)
+main.Size = UDim2.new(0.92, 0, 0.72, 0)
+main.Position = UDim2.new(0.04, 0, 0.14, 0)
 main.BackgroundColor3 = dark
 main.BorderSizePixel = 0
+main.Visible = true
 main.Parent = gui
+corner(main, 12)
+stroke(main, purple, 2)
 
-Instance.new("UICorner",main).CornerRadius = UDim.new(0,14)
-
-local stroke = Instance.new("UIStroke",main)
-stroke.Color = purple
-stroke.Thickness = 2
+local sizeLimit = Instance.new("UISizeConstraint")
+sizeLimit.MinSize = Vector2.new(280, 250)
+sizeLimit.MaxSize = Vector2.new(600, 500)
+sizeLimit.Parent = main
 
 -- HEADER
-local header = Instance.new("Frame",main)
-header.Size = UDim2.new(1,0,0,55)
+local header = Instance.new("Frame")
+header.Size = UDim2.new(1, 0, 0, 43)
 header.BackgroundColor3 = panel
 header.BorderSizePixel = 0
+header.Parent = main
+corner(header, 10)
 
-local title = Instance.new("TextLabel",header)
-title.Size = UDim2.new(1,-100,1,0)
-title.Position = UDim2.fromOffset(15,0)
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(0.7, 0, 1, 0)
+title.Position = UDim2.new(0, 12, 0, 0)
 title.BackgroundTransparency = 1
-title.Text = "DANHTINH HUB | Premium"
-title.TextColor3 = Color3.fromRGB(210,155,255)
-title.TextSize = 18
+title.Text = "DANHTINH HUB  V5.2"
+title.TextColor3 = white
+title.TextSize = 16
 title.Font = Enum.Font.GothamBold
 title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = header
 
-local close = Instance.new("TextButton",header)
-close.Size = UDim2.fromOffset(38,38)
-close.Position = UDim2.new(1,-48,0,8)
-close.Text = "×"
-close.TextSize = 25
+-- NÚT X
+local close = Instance.new("TextButton")
+close.Size = UDim2.new(0, 35, 0, 30)
+close.Position = UDim2.new(1, -42, 0, 6)
+close.BackgroundColor3 = Color3.fromRGB(190, 55, 75)
+close.Text = "X"
 close.TextColor3 = white
-close.BackgroundColor3 = purple
+close.TextSize = 16
 close.Font = Enum.Font.GothamBold
-Instance.new("UICorner",close).CornerRadius = UDim.new(0,9)
+close.Parent = header
+corner(close, 7)
 
--- REOPEN BUTTON
-local reopen = Instance.new("TextButton",gui)
+-- SIDEBAR
+local sidebar = Instance.new("Frame")
+sidebar.Size = UDim2.new(0.29, 0, 1, -53)
+sidebar.Position = UDim2.new(0, 7, 0, 49)
+sidebar.BackgroundColor3 = panel
+sidebar.BorderSizePixel = 0
+sidebar.Parent = main
+corner(sidebar, 8)
+
+local sideLayout = Instance.new("UIListLayout")
+sideLayout.Padding = UDim.new(0, 5)
+sideLayout.SortOrder = Enum.SortOrder.LayoutOrder
+sideLayout.Parent = sidebar
+
+local sidePadding = Instance.new("UIPadding")
+sidePadding.PaddingTop = UDim.new(0, 8)
+sidePadding.PaddingLeft = UDim.new(0, 5)
+sidePadding.PaddingRight = UDim.new(0, 5)
+sidePadding.Parent = sidebar
+
+-- KHU VỰC NỘI DUNG
+local content = Instance.new("ScrollingFrame")
+content.Size = UDim2.new(0.69, -5, 1, -53)
+content.Position = UDim2.new(0.30, 5, 0, 49)
+content.BackgroundColor3 = panel
+content.BorderSizePixel = 0
+content.ScrollBarThickness = 3
+content.ScrollBarImageColor3 = purple
+content.CanvasSize = UDim2.new(0, 0, 0, 0)
+content.AutomaticCanvasSize = Enum.AutomaticSize.Y
+content.Parent = main
+corner(content, 8)
+
+local contentPadding = Instance.new("UIPadding")
+contentPadding.PaddingTop = UDim.new(0, 8)
+contentPadding.PaddingLeft = UDim.new(0, 8)
+contentPadding.PaddingRight = UDim.new(0, 8)
+contentPadding.PaddingBottom = UDim.new(0, 8)
+contentPadding.Parent = content
+
+local contentLayout = Instance.new("UIListLayout")
+contentLayout.Padding = UDim.new(0, 7)
+contentLayout.SortOrder = Enum.SortOrder.LayoutOrder
+contentLayout.Parent = content
+
+-- TẠO NÚT TAB
+local tabs = {
+    "Combat",
+    "Movement",
+    "Auto Farm",
+    "Teleport",
+    "Misc",
+    "Settings",
+    "About"
+}
+
+local selectedTab = "Combat"
+local tabButtons = {}
+
+local function clearContent()
+    for _, obj in ipairs(content:GetChildren()) do
+        if obj:IsA("Frame") or obj:IsA("TextLabel") then
+            obj:Destroy()
+        end
+    end
+end
+
+-- TẠO TIÊU ĐỀ MỤC
+local function addHeading(text)
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.new(1, -4, 0, 30)
+    label.BackgroundTransparency = 1
+    label.Text = text
+    label.TextColor3 = purple
+    label.TextSize = 15
+    label.Font = Enum.Font.GothamBold
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.Parent = content
+end
+
+-- TẠO SWITCH UI
+local function addToggle(name)
+    local row = Instance.new("Frame")
+    row.Size = UDim2.new(1, -4, 0, 42)
+    row.BackgroundColor3 = dark
+    row.BorderSizePixel = 0
+    row.Parent = content
+    corner(row, 7)
+
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.new(0.68, 0, 1, 0)
+    label.Position = UDim2.new(0, 10, 0, 0)
+    label.BackgroundTransparency = 1
+    label.Text = name
+    label.TextColor3 = white
+    label.TextSize = 12
+    label.Font = Enum.Font.GothamMedium
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.Parent = row
+
+    local toggle = Instance.new("TextButton")
+    toggle.Size = UDim2.new(0, 52, 0, 25)
+    toggle.Position = UDim2.new(1, -60, 0.5, -12)
+    toggle.BackgroundColor3 = Color3.fromRGB(65, 65, 75)
+    toggle.Text = "OFF"
+    toggle.TextColor3 = white
+    toggle.TextSize = 11
+    toggle.Font = Enum.Font.GothamBold
+    toggle.Parent = row
+    corner(toggle, 6)
+
+    local enabled = false
+
+    toggle.MouseButton1Click:Connect(function()
+        enabled = not enabled
+
+        if enabled then
+            toggle.Text = "ON"
+            toggle.BackgroundColor3 = purple
+        else
+            toggle.Text = "OFF"
+            toggle.BackgroundColor3 = Color3.fromRGB(65, 65, 75)
+        end
+    end)
+end
+
+-- NỘI DUNG TỪNG TAB
+local tabContent = {
+    ["Combat"] = {
+        "Combat Options",
+        "Visual Toggle 1",
+        "Visual Toggle 2",
+        "Visual Toggle 3"
+    },
+
+    ["Movement"] = {
+        "Movement Options",
+        "Visual Toggle 1",
+        "Visual Toggle 2",
+        "Visual Toggle 3"
+    },
+
+    ["Auto Farm"] = {
+        "Auto Farm Options",
+        "Visual Toggle 1",
+        "Visual Toggle 2"
+    },
+
+    ["Teleport"] = {
+        "Teleport Options",
+        "Visual Toggle 1",
+        "Visual Toggle 2"
+    },
+
+    ["Misc"] = {
+        "Miscellaneous",
+        "Visual Toggle 1",
+        "Visual Toggle 2"
+    },
+
+    ["Settings"] = {
+        "Interface Settings",
+        "Visual Toggle 1",
+        "Visual Toggle 2"
+    },
+
+    ["About"] = {
+        "DANHTINH HUB",
+        "Version: 5.2",
+        "Made for UI demonstration"
+    }
+}
+
+local function showTab(tabName)
+    selectedTab = tabName
+    clearContent()
+
+    for name, button in pairs(tabButtons) do
+        if name == tabName then
+            button.BackgroundColor3 = purple
+        else
+            button.BackgroundColor3 = dark
+        end
+    end
+
+    local items = tabContent[tabName]
+    if not items then return end
+
+    addHeading(items[1])
+
+    for i = 2, #items do
+        addToggle(items[i])
+    end
+end
+
+for _, tabName in ipairs(tabs) do
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, 0, 0, 34)
+    button.BackgroundColor3 = dark
+    button.Text = tabName
+    button.TextColor3 = white
+    button.TextSize = 11
+    button.Font = Enum.Font.GothamBold
+    button.Parent = sidebar
+    corner(button, 6)
+
+    tabButtons[tabName] = button
+
+    button.MouseButton1Click:Connect(function()
+        showTab(tabName)
+    end)
+end
+
+-- NÚT DH NỔI: LUÔN ĐƯỢC GIỮ LẠI KHI MENU ẨN
+local reopen = Instance.new("TextButton")
 reopen.Name = "ReopenButton"
-reopen.Size = UDim2.fromOffset(55,55)
-reopen.Position = UDim2.new(0,15,.5,-27)
+reopen.Size = UDim2.new(0, 52, 0, 52)
+reopen.Position = UDim2.new(0, 15, 0.45, 0)
 reopen.BackgroundColor3 = purple
 reopen.Text = "DH"
 reopen.TextColor3 = white
-reopen.TextSize = 18
+reopen.TextSize = 17
 reopen.Font = Enum.Font.GothamBold
 reopen.Visible = false
-Instance.new("UICorner",reopen).CornerRadius = UDim.new(1,0)
+reopen.Parent = gui
+corner(reopen, 26)
+stroke(reopen, white, 1)
 
+-- X CHỈ ẨN MENU, KHÔNG DESTROY
 close.MouseButton1Click:Connect(function()
- main.Visible = false
- reopen.Visible = true
+    main.Visible = false
+    reopen.Visible = true
 end)
 
+-- DH MỞ LẠI MENU
 reopen.MouseButton1Click:Connect(function()
- main.Visible = true
- reopen.Visible = false
+    main.Visible = true
+    reopen.Visible = false
 end)
 
--- SIDEBAR
-local sidebar = Instance.new("ScrollingFrame",main)
-sidebar.Position = UDim2.fromOffset(0,55)
-sidebar.Size = UDim2.new(.28,0,1,-55)
-sidebar.BackgroundColor3 = Color3.fromRGB(17,12,26)
-sidebar.BorderSizePixel = 0
-sidebar.ScrollBarThickness = 2
-sidebar.CanvasSize = UDim2.new(0,0,0,450)
-
-local sideLayout = Instance.new("UIListLayout",sidebar)
-sideLayout.Padding = UDim.new(0,6)
-
-local sidePad = Instance.new("UIPadding",sidebar)
-sidePad.PaddingTop = UDim.new(0,10)
-sidePad.PaddingLeft = UDim.new(0,5)
-sidePad.PaddingRight = UDim.new(0,5)
-
-sideLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
- sidebar.CanvasSize = UDim2.new(0,0,0,sideLayout.AbsoluteContentSize.Y+20)
-end)
-
--- CONTENT
-local content = Instance.new("ScrollingFrame",main)
-content.Position = UDim2.new(.28,0,0,55)
-content.Size = UDim2.new(.72,0,1,-55)
-content.BackgroundTransparency = 1
-content.BorderSizePixel = 0
-content.ScrollBarThickness = 3
-content.CanvasSize = UDim2.new(0,0,0,650)
-
-local contentPad = Instance.new("UIPadding",content)
-contentPad.PaddingTop = UDim.new(0,10)
-contentPad.PaddingLeft = UDim.new(0,8)
-contentPad.PaddingRight = UDim.new(0,8)
-
-local currentLayout = Instance.new("UIListLayout",content)
-currentLayout.Padding = UDim.new(0,8)
-
-currentLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
- content.CanvasSize = UDim2.new(0,0,0,currentLayout.AbsoluteContentSize.Y+20)
-end)
-
-local function clear()
- for _,v in ipairs(content:GetChildren()) do
-  if v:IsA("Frame") or v:IsA("TextLabel") then
-   v:Destroy()
-  end
- end
-end
-
-local function section(name)
- local t = Instance.new("TextLabel",content)
- t.Size = UDim2.new(1,0,0,32)
- t.BackgroundColor3 = panel
- t.Text = name
- t.TextColor3 = Color3.fromRGB(205,155,255)
- t.TextSize = 14
- t.Font = Enum.Font.GothamBold
- Instance.new("UICorner",t).CornerRadius = UDim.new(0,7)
-end
-
--- VISUAL SWITCHES ONLY
-local function toggle(name)
- local row = Instance.new("Frame",content)
- row.Size = UDim2.new(1,0,0,38)
- row.BackgroundColor3 = panel
- Instance.new("UICorner",row).CornerRadius = UDim.new(0,7)
-
- local txt = Instance.new("TextLabel",row)
- txt.Size = UDim2.new(1,-65,1,0)
- txt.Position = UDim2.fromOffset(10,0)
- txt.BackgroundTransparency = 1
- txt.Text = name
- txt.TextColor3 = white
- txt.TextSize = 12
- txt.Font = Enum.Font.Gotham
- txt.TextXAlignment = Enum.TextXAlignment.Left
-
- local btn = Instance.new("TextButton",row)
- btn.Size = UDim2.fromOffset(42,22)
- btn.Position = UDim2.new(1,-50,.5,-11)
- btn.BackgroundColor3 = Color3.fromRGB(65,60,70)
- btn.Text = "OFF"
- btn.TextColor3 = white
- btn.TextSize = 9
- btn.Font = Enum.Font.GothamBold
- Instance.new("UICorner",btn).CornerRadius = UDim.new(1,0)
-
- local state = false
- btn.MouseButton1Click:Connect(function()
-  state = not state
-  btn.Text = state and "ON" or "OFF"
-  btn.BackgroundColor3 = state and purple or Color3.fromRGB(65,60,70)
- end)
-end
-
-local function showTab(name)
- clear()
- content.CanvasPosition = Vector2.new(0,0)
-
- section("✦  "..name.."  |  UI PREVIEW")
-
- if name == "Main" then
-  section("Dashboard")
-  toggle("Display interface")
-  toggle("Show status")
-  toggle("Visual effects")
-  section("Premium Slots")
-  toggle("Slot A - Preview")
-  toggle("Slot B - Preview")
-  toggle("Slot C - Preview")
-
- elseif name == "Combat" then
-  section("Combat Preview")
-  toggle("Auto Thunder")
-  toggle("Thunder Spam")
-  toggle("Auto Attack")
-  toggle("Fast Attack")
-  toggle("Auto Kill Titan")
-
- elseif name == "Movement" then
-  section("Movement Preview")
-  toggle("Super Speed")
-  toggle("High Jump")
-  toggle("No Clip")
-  toggle("Inf Jump")
-
- elseif name == "Auto Farm" then
-  section("Farm Preview")
-  toggle("Auto Farm Titan")
-  toggle("Auto Farm Points")
-  toggle("Auto Farm XP")
-  toggle("Auto Collect Loot")
-
- elseif name == "Teleport" then
-  section("Teleport Preview")
-  toggle("Teleport to Spawn")
-  toggle("Teleport to Lobby")
-
- elseif name == "Misc" then
-  section("Misc Preview")
-  toggle("ESP Titans")
-  toggle("ESP Players")
-  toggle("Infinite Stamina")
-  toggle("Anti Stun")
-  toggle("Auto Revive")
-
- elseif name == "Settings" then
-  section("Interface Settings")
-  toggle("Show notifications")
-  toggle("Compact mode")
-  toggle("Visual effects")
-
- elseif name == "About" then
-  section("DANHTINH HUB")
-  toggle("Premium UI")
-  toggle("Version 5.1")
- end
-end
-
-local tabs = {
- {"⌂ Main","Main"},
- {"⚔ Combat","Combat"},
- {"🏃 Movement","Movement"},
- {"♧ Auto Farm","Auto Farm"},
- {"♦ Teleport","Teleport"},
- {"⚙ Misc","Misc"},
- {"☷ Settings","Settings"},
- {"ⓘ About","About"}
-}
-
-for _,data in ipairs(tabs) do
- local b = Instance.new("TextButton",sidebar)
- b.Size = UDim2.new(1,0,0,42)
- b.BackgroundColor3 = panel
- b.Text = data[1]
- b.TextColor3 = white
- b.TextSize = 12
- b.Font = Enum.Font.GothamBold
- Instance.new("UICorner",b).CornerRadius = UDim.new(0,7)
-
- b.MouseButton1Click:Connect(function()
-  for _,item in ipairs(sidebar:GetChildren()) do
-   if item:IsA("TextButton") then
-    item.BackgroundColor3 = panel
-   end
-  end
-  b.BackgroundColor3 = purple
-  showTab(data[2])
- end)
-end
-
-showTab("Main")
-
--- DRAG MOBILE
+-- KÉO MENU BẰNG HEADER
 local dragging = false
-local startPos, origin
+local dragStart
+local startPosition
 
 header.InputBegan:Connect(function(input)
- if input.UserInputType == Enum.UserInputType.Touch
- or input.UserInputType == Enum.UserInputType.MouseButton1 then
-  dragging = true
-  startPos = input.Position
-  origin = main.Position
- end
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPosition = main.Position
+    end
 end)
 
 UIS.InputChanged:Connect(function(input)
- if dragging and (input.UserInputType == Enum.UserInputType.Touch
- or input.UserInputType == Enum.UserInputType.MouseMovement) then
-  local d = input.Position - startPos
-  main.Position = UDim2.new(
-   origin.X.Scale,origin.X.Offset+d.X,
-   origin.Y.Scale,origin.Y.Offset+d.Y
-  )
- end
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch
+    ) then
+        local delta = input.Position - dragStart
+
+        main.Position = UDim2.new(
+            startPosition.X.Scale,
+            startPosition.X.Offset + delta.X,
+            startPosition.Y.Scale,
+            startPosition.Y.Offset + delta.Y
+        )
+    end
 end)
 
 UIS.InputEnded:Connect(function(input)
- if input.UserInputType == Enum.UserInputType.Touch
- or input.UserInputType == Enum.UserInputType.MouseButton1 then
-  dragging = false
- end
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
 end)
 
-print("DANHTINH HUB V5.1 loaded")
+-- KÉO NÚT DH
+local miniDragging = false
+local miniStart
+local miniPosition
+
+reopen.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        miniDragging = true
+        miniStart = input.Position
+        miniPosition = reopen.Position
+    end
+end)
+
+UIS.InputChanged:Connect(function(input)
+    if miniDragging and (
+        input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch
+    ) then
+        local delta = input.Position - miniStart
+
+        reopen.Position = UDim2.new(
+            miniPosition.X.Scale,
+            miniPosition.X.Offset + delta.X,
+            miniPosition.Y.Scale,
+            miniPosition.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        miniDragging = false
+    end
+end)
+
+-- TAB MẶC ĐỊNH
+showTab("Combat")
+
+print("DANHTINH HUB V5.2 loaded")
