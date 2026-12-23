@@ -1,0 +1,67 @@
+local gui = Instance.new("ScreenGui")
+gui.Name = "DANHTINH_HUB"
+gui.ResetOnSpawn = false
+gui.Parent = game:GetService("CoreGui")
+
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.fromOffset(330, 230)
+main.Position = UDim2.new(.5,-165,.5,-115)
+main.BackgroundColor3 = Color3.fromRGB(15,12,23)
+main.Active = true
+main.Draggable = true
+
+Instance.new("UICorner",main).CornerRadius = UDim.new(0,15)
+
+local stroke = Instance.new("UIStroke",main)
+stroke.Color = Color3.fromRGB(155,65,255)
+stroke.Thickness = 2
+
+local title = Instance.new("TextLabel",main)
+title.Size = UDim2.new(1,-50,0,50)
+title.Position = UDim2.fromOffset(15,5)
+title.BackgroundTransparency = 1
+title.Text = "DANHTINH HUB"
+title.TextColor3 = Color3.fromRGB(200,150,255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 23
+title.TextXAlignment = Enum.TextXAlignment.Left
+
+local close = Instance.new("TextButton",main)
+close.Size = UDim2.fromOffset(35,35)
+close.Position = UDim2.new(1,-45,0,10)
+close.Text = "X"
+close.TextColor3 = Color3.new(1,1,1)
+close.BackgroundColor3 = Color3.fromRGB(100,35,150)
+close.Font = Enum.Font.GothamBold
+close.TextSize = 16
+Instance.new("UICorner",close).CornerRadius = UDim.new(0,8)
+
+close.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+local function makeButton(text,y)
+    local b = Instance.new("TextButton",main)
+    b.Size = UDim2.new(1,-30,0,38)
+    b.Position = UDim2.fromOffset(15,y)
+    b.BackgroundColor3 = Color3.fromRGB(37,25,52)
+    b.Text = text
+    b.TextColor3 = Color3.fromRGB(235,220,255)
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 14
+    Instance.new("UICorner",b).CornerRadius = UDim.new(0,8)
+    return b
+end
+
+makeButton("✦  MAIN",65)
+makeButton("♙  PROFILE",110)
+makeButton("⚙  SETTINGS",155)
+
+local footer = Instance.new("TextLabel",main)
+footer.Size = UDim2.new(1,-20,0,25)
+footer.Position = UDim2.new(0,10,1,-30)
+footer.BackgroundTransparency = 1
+footer.Text = "PREMIUM UI  •  V2.0"
+footer.TextColor3 = Color3.fromRGB(145,115,175)
+footer.TextSize = 11
+footer.Font = Enum.Font.Gotham
