@@ -1,493 +1,478 @@
-
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DANHTINH HUP × SENDEN — Xem code</title><style>body{margin:0;background:#10131b;color:#e8ecf5;font:15px system-ui}header{padding:18px;background:#191f2c;position:sticky;top:0}h2{margin:0 0 8px}button{background:#8b5cf6;color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:700}p{color:#aab4c8;margin:6px 0 12px}pre{margin:0;padding:16px;white-space:pre;overflow:auto;line-height:1.5;font:13px ui-monospace,monospace;tab-size:4}main{padding:12px}</style></head><body><header><h2>DANHTINH HUP × SENDEN</h2><p>Bản xem mã nguồn giao diện Lua · giữ nguyên xuống dòng</p><button onclick="copyCode()">Sao chép code</button><span id="status" aria-live="polite"></span></header><main><pre id="code">--==================================================
+-- DANHTINH HUP x SENDEN STYLE
+-- Roblox LocalScript | UI DEMO ONLY
+-- Plain Lua source: no Base64, no obfuscation, no Senden key
+-- DANHTINH key: danhtinhdeptrai
 --==================================================
--- DANHTINH PREMIUM V8.2
--- DELTA MOBILE | UI ONLY
--- KEY: danhtinhdeptrai
---==================================================
 
-local Players = game:GetService("Players")
-local TweenService = game:GetService("TweenService")
-local UIS = game:GetService("UserInputService")
+local Players = game:GetService(&quot;Players&quot;)
+local TweenService = game:GetService(&quot;TweenService&quot;)
+local UserInputService = game:GetService(&quot;UserInputService&quot;)
 
 local Player = Players.LocalPlayer
-local KEY = "danhtinhdeptrai"
+local PlayerGui = Player:WaitForChild(&quot;PlayerGui&quot;)
 
-local C = {
-    BG = Color3.fromRGB(13,9,25),
-    Panel = Color3.fromRGB(25,17,42),
-    Card = Color3.fromRGB(34,24,55),
-    Purple = Color3.fromRGB(145,55,255),
-    White = Color3.fromRGB(245,240,255),
-    Gray = Color3.fromRGB(160,145,180),
-    Green = Color3.fromRGB(60,220,145),
-    Red = Color3.fromRGB(240,65,90)
+local DANHTINH_KEY = &quot;danhtinhdeptrai&quot;
+
+local Theme = {
+    Background = Color3.fromRGB(15, 15, 18),
+    Panel = Color3.fromRGB(23, 23, 28),
+    Panel2 = Color3.fromRGB(31, 31, 37),
+    Accent = Color3.fromRGB(220, 55, 65),
+    AccentDark = Color3.fromRGB(145, 32, 42),
+    Text = Color3.fromRGB(245, 245, 247),
+    Muted = Color3.fromRGB(155, 155, 165),
+    Stroke = Color3.fromRGB(58, 58, 67),
+    Good = Color3.fromRGB(80, 190, 125)
 }
 
-local PG = Player:WaitForChild("PlayerGui")
-local Old = PG:FindFirstChild("DANHTINH_PREMIUM")
-if Old then Old:Destroy() end
-
-local GUI = Instance.new("ScreenGui")
-GUI.Name = "DANHTINH_PREMIUM"
-GUI.ResetOnSpawn = false
-GUI.DisplayOrder = 999
-GUI.IgnoreGuiInset = true
-GUI.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-GUI.Parent = PG
-
-local function corner(o,r)
-    local x=Instance.new("UICorner")
-    x.CornerRadius=UDim.new(0,r)
-    x.Parent=o
+local function make(className, properties, parent)
+    local object = Instance.new(className)
+    for property, value in pairs(properties or {}) do
+        object[property] = value
+    end
+    object.Parent = parent
+    return object
 end
 
-local function stroke(o,color)
-    local x=Instance.new("UIStroke")
-    x.Color=color
-    x.Thickness=1.5
-    x.Parent=o
+local function corner(parent, radius)
+    make(&quot;UICorner&quot;, {CornerRadius = UDim.new(0, radius or 8)}, parent)
 end
 
-local function label(parent,txt,size,pos,color,textSize)
-    local x=Instance.new("TextLabel")
-    x.Size=size
-    x.Position=pos
-    x.BackgroundTransparency=1
-    x.Text=txt
-    x.TextColor3=color or C.White
-    x.TextSize=textSize or 13
-    x.Font=Enum.Font.GothamMedium
-    x.TextWrapped=true
-    x.Parent=parent
-    return x
+local function stroke(parent, color, thickness)
+    make(&quot;UIStroke&quot;, {
+        Color = color or Theme.Stroke,
+        Thickness = thickness or 1,
+        Transparency = 0.15
+    }, parent)
 end
 
-local function button(parent,txt,size,pos,color)
-    local x=Instance.new("TextButton")
-    x.Size=size
-    x.Position=pos
-    x.BackgroundColor3=color or C.Purple
-    x.Text=txt
-    x.TextColor3=C.White
-    x.TextSize=12
-    x.Font=Enum.Font.GothamBold
-    x.BorderSizePixel=0
-    x.Parent=parent
-    corner(x,8)
-    return x
+local function tween(object, properties, duration)
+    TweenService:Create(
+        object,
+        TweenInfo.new(duration or 0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+        properties
+    ):Play()
 end
 
---==================================================
--- KEY SCREEN
---==================================================
+local oldGui = PlayerGui:FindFirstChild(&quot;DANHTINH_HUP_SENDEN&quot;)
+if oldGui then
+    oldGui:Destroy()
+end
 
-local KeyFrame=Instance.new("Frame")
-KeyFrame.Size=UDim2.fromOffset(310,220)
-KeyFrame.AnchorPoint=Vector2.new(.5,.5)
-KeyFrame.Position=UDim2.fromScale(.5,.5)
-KeyFrame.BackgroundColor3=C.BG
-KeyFrame.Parent=GUI
-corner(KeyFrame,15)
-stroke(KeyFrame,C.Purple)
+local ScreenGui = make(&quot;ScreenGui&quot;, {
+    Name = &quot;DANHTINH_HUP_SENDEN&quot;,
+    ResetOnSpawn = false,
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+}, PlayerGui)
 
-local Title=label(
-    KeyFrame,"DANHTINH PREMIUM",
-    UDim2.new(1,-20,0,45),
-    UDim2.fromOffset(10,10),C.Purple,20
-)
-Title.TextXAlignment=Enum.TextXAlignment.Center
+local Main = make(&quot;Frame&quot;, {
+    Name = &quot;Main&quot;,
+    Size = UDim2.fromOffset(590, 390),
+    Position = UDim2.new(0.5, -295, 0.5, -195),
+    BackgroundColor3 = Theme.Background,
+    BorderSizePixel = 0
+}, ScreenGui)
+corner(Main, 12)
+stroke(Main, Theme.Stroke, 1)
 
-local Input=Instance.new("TextBox")
-Input.Size=UDim2.new(1,-36,0,42)
-Input.Position=UDim2.fromOffset(18,65)
-Input.BackgroundColor3=C.Card
-Input.PlaceholderText="Enter Premium Key..."
-Input.Text=""
-Input.TextColor3=C.White
-Input.Font=Enum.Font.Gotham
-Input.TextSize=14
-Input.ClearTextOnFocus=false
-Input.Parent=KeyFrame
-corner(Input,8)
+local Top = make(&quot;Frame&quot;, {
+    Name = &quot;TopBar&quot;,
+    Size = UDim2.new(1, 0, 0, 48),
+    BackgroundColor3 = Theme.Panel,
+    BorderSizePixel = 0
+}, Main)
+corner(Top, 12)
 
-local Status=label(
-    KeyFrame,"Waiting for key...",
-    UDim2.new(1,-20,0,25),
-    UDim2.fromOffset(10,112),C.Gray,12
-)
-Status.TextXAlignment=Enum.TextXAlignment.Center
+make(&quot;Frame&quot;, {
+    Size = UDim2.new(1, 0, 0, 12),
+    Position = UDim2.new(0, 0, 1, -12),
+    BackgroundColor3 = Theme.Panel,
+    BorderSizePixel = 0
+}, Top)
 
-local Unlock=button(
-    KeyFrame,"UNLOCK PREMIUM",
-    UDim2.new(1,-36,0,38),
-    UDim2.fromOffset(18,155)
-)
+make(&quot;Frame&quot;, {
+    Size = UDim2.new(0, 4, 0, 23),
+    Position = UDim2.fromOffset(15, 12),
+    BackgroundColor3 = Theme.Accent,
+    BorderSizePixel = 0
+}, Top)
 
---==================================================
--- HUB
---==================================================
+make(&quot;TextLabel&quot;, {
+    BackgroundTransparency = 1,
+    Position = UDim2.fromOffset(29, 0),
+    Size = UDim2.new(0, 260, 1, 0),
+    Font = Enum.Font.GothamBold,
+    Text = &quot;DANHTINH HUP&quot;,
+    TextColor3 = Theme.Text,
+    TextSize = 17,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, Top)
 
-local function OpenHub()
-    KeyFrame:Destroy()
+make(&quot;TextLabel&quot;, {
+    BackgroundTransparency = 1,
+    Position = UDim2.new(0, 190, 0, 1),
+    Size = UDim2.new(0, 180, 1, 0),
+    Font = Enum.Font.Gotham,
+    Text = &quot;  /  SENDEN STYLE&quot;,
+    TextColor3 = Theme.Muted,
+    TextSize = 11,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, Top)
 
-    local Main=Instance.new("Frame")
-    Main.Size=UDim2.new(.94,0,.86,0)
-    Main.AnchorPoint=Vector2.new(.5,.5)
-    Main.Position=UDim2.fromScale(.5,.5)
-    Main.BackgroundColor3=C.BG
-    Main.ClipsDescendants=true
-    Main.Parent=GUI
-    corner(Main,15)
-    stroke(Main,C.Purple)
+local Minimize = make(&quot;TextButton&quot;, {
+    Size = UDim2.fromOffset(30, 28),
+    Position = UDim2.new(1, -70, 0, 10),
+    BackgroundColor3 = Theme.Panel2,
+    Text = &quot;—&quot;,
+    Font = Enum.Font.GothamBold,
+    TextColor3 = Theme.Text,
+    TextSize = 16,
+    AutoButtonColor = false
+}, Top)
+corner(Minimize, 7)
 
-    -- HEADER
+local Close = make(&quot;TextButton&quot;, {
+    Size = UDim2.fromOffset(30, 28),
+    Position = UDim2.new(1, -34, 0, 10),
+    BackgroundColor3 = Theme.AccentDark,
+    Text = &quot;×&quot;,
+    Font = Enum.Font.GothamBold,
+    TextColor3 = Theme.Text,
+    TextSize = 18,
+    AutoButtonColor = false
+}, Top)
+corner(Close, 7)
 
-    local Header=Instance.new("Frame")
-    Header.Size=UDim2.new(1,0,0,58)
-    Header.BackgroundColor3=C.Panel
-    Header.Parent=Main
+local Sidebar = make(&quot;Frame&quot;, {
+    Name = &quot;Sidebar&quot;,
+    Position = UDim2.fromOffset(12, 60),
+    Size = UDim2.new(0, 145, 1, -72),
+    BackgroundColor3 = Theme.Panel,
+    BorderSizePixel = 0
+}, Main)
+corner(Sidebar, 9)
 
-    label(
-        Header,"👑 danhtinhdeptrai | Premium",
-        UDim2.new(1,-100,0,28),
-        UDim2.fromOffset(12,3),C.White,16
-    )
+local SidePadding = make(&quot;UIPadding&quot;, {
+    PaddingTop = UDim.new(0, 10),
+    PaddingLeft = UDim.new(0, 8),
+    PaddingRight = UDim.new(0, 8)
+}, Sidebar)
 
-    label(
-        Header,"Premium Mobile UI Edition",
-        UDim2.new(1,-100,0,20),
-        UDim2.fromOffset(12,31),C.Purple,10
-    )
+local SideLayout = make(&quot;UIListLayout&quot;, {
+    Padding = UDim.new(0, 6),
+    SortOrder = Enum.SortOrder.LayoutOrder
+}, Sidebar)
 
-    local Min=button(
-        Header,"－",UDim2.fromOffset(32,32),
-        UDim2.new(1,-76,0,12)
-    )
+local Content = make(&quot;Frame&quot;, {
+    Name = &quot;Content&quot;,
+    Position = UDim2.fromOffset(168, 60),
+    Size = UDim2.new(1, -180, 1, -72),
+    BackgroundColor3 = Theme.Panel,
+    BorderSizePixel = 0
+}, Main)
+corner(Content, 9)
 
-    local Close=button(
-        Header,"X",UDim2.fromOffset(32,32),
-        UDim2.new(1,-39,0,12),C.Red
-    )
+local PageTitle = make(&quot;TextLabel&quot;, {
+    BackgroundTransparency = 1,
+    Position = UDim2.fromOffset(16, 10),
+    Size = UDim2.new(1, -32, 0, 28),
+    Font = Enum.Font.GothamBold,
+    Text = &quot;Main&quot;,
+    TextColor3 = Theme.Text,
+    TextSize = 16,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, Content)
 
-    -- BODY
+local PageSubtitle = make(&quot;TextLabel&quot;, {
+    BackgroundTransparency = 1,
+    Position = UDim2.fromOffset(16, 37),
+    Size = UDim2.new(1, -32, 0, 20),
+    Font = Enum.Font.Gotham,
+    Text = &quot;DANHTINH HUP interface&quot;,
+    TextColor3 = Theme.Muted,
+    TextSize = 11,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, Content)
 
-    local Body=Instance.new("Frame")
-    Body.Size=UDim2.new(1,-16,1,-105)
-    Body.Position=UDim2.fromOffset(8,65)
-    Body.BackgroundTransparency=1
-    Body.Parent=Main
+local PageBody = make(&quot;ScrollingFrame&quot;, {
+    Name = &quot;PageBody&quot;,
+    Position = UDim2.fromOffset(12, 66),
+    Size = UDim2.new(1, -24, 1, -78),
+    BackgroundTransparency = 1,
+    BorderSizePixel = 0,
+    ScrollBarThickness = 3,
+    ScrollBarImageColor3 = Theme.Accent,
+    CanvasSize = UDim2.new(0, 0, 0, 0),
+    AutomaticCanvasSize = Enum.AutomaticSize.Y
+}, Content)
 
-    -- SIDEBAR
+local BodyLayout = make(&quot;UIListLayout&quot;, {
+    Padding = UDim.new(0, 8),
+    SortOrder = Enum.SortOrder.LayoutOrder
+}, PageBody)
 
-    local Side=Instance.new("ScrollingFrame")
-    Side.Size=UDim2.new(.25,0,1,0)
-    Side.BackgroundColor3=C.Panel
-    Side.BorderSizePixel=0
-    Side.ScrollBarThickness=2
-    Side.AutomaticCanvasSize=Enum.AutomaticSize.Y
-    Side.CanvasSize=UDim2.new()
-    Side.Parent=Body
-    corner(Side,9)
-
-    local SideLayout=Instance.new("UIListLayout")
-    SideLayout.Padding=UDim.new(0,5)
-    SideLayout.Parent=Side
-
-    local SidePad=Instance.new("UIPadding")
-    SidePad.PaddingTop=UDim.new(0,7)
-    SidePad.PaddingLeft=UDim.new(0,5)
-    SidePad.PaddingRight=UDim.new(0,5)
-    SidePad.Parent=Side
-
-    -- CONTENT
-
-    local Content=Instance.new("ScrollingFrame")
-    Content.Size=UDim2.new(.73,-8,1,0)
-    Content.Position=UDim2.new(.27,8,0,0)
-    Content.BackgroundTransparency=1
-    Content.BorderSizePixel=0
-    Content.ScrollBarThickness=3
-    Content.ScrollBarImageColor3=C.Purple
-    Content.AutomaticCanvasSize=Enum.AutomaticSize.Y
-    Content.CanvasSize=UDim2.new()
-    Content.Parent=Body
-
-    local ContentLayout=Instance.new("UIListLayout")
-    ContentLayout.Padding=UDim.new(0,8)
-    ContentLayout.Parent=Content
-
-    local Padding=Instance.new("UIPadding")
-    Padding.PaddingBottom=UDim.new(0,10)
-    Padding.PaddingRight=UDim.new(0,5)
-    Padding.Parent=Content
-
-    -- FOOTER
-
-    local Footer=label(
-        Main,"danhtinhdeptrai | Premium Loaded",
-        UDim2.new(1,-20,0,22),
-        UDim2.new(0,10,1,-27),C.Green,10
-    )
-
-    --==================================================
-    -- CONTENT FUNCTIONS
-    --==================================================
-
-    local function Clear()
-        for _,v in ipairs(Content:GetChildren()) do
-            if v:IsA("GuiObject") and v~=ContentLayout
-            and v~=Padding then
-                v:Destroy()
-            end
+local function clearPage()
+    for _, child in ipairs(PageBody:GetChildren()) do
+        if child:IsA(&quot;GuiObject&quot;) and child ~= BodyLayout then
+            child:Destroy()
         end
     end
+end
 
-    local function Section(txt)
-        local s=label(
-            Content,txt,
-            UDim2.new(1,-5,0,30),
-            UDim2.new(),C.Purple,15
-        )
-        s.Font=Enum.Font.GothamBold
-    end
+local function addInfo(title, description)
+    local card = make(&quot;Frame&quot;, {
+        Size = UDim2.new(1, -4, 0, 66),
+        BackgroundColor3 = Theme.Panel2,
+        BorderSizePixel = 0
+    }, PageBody)
+    corner(card, 8)
+    make(&quot;TextLabel&quot;, {
+        BackgroundTransparency = 1,
+        Position = UDim2.fromOffset(12, 8),
+        Size = UDim2.new(1, -24, 0, 20),
+        Font = Enum.Font.GothamSemibold,
+        Text = title,
+        TextColor3 = Theme.Text,
+        TextSize = 13,
+        TextXAlignment = Enum.TextXAlignment.Left
+    }, card)
+    make(&quot;TextLabel&quot;, {
+        BackgroundTransparency = 1,
+        Position = UDim2.fromOffset(12, 30),
+        Size = UDim2.new(1, -24, 0, 25),
+        Font = Enum.Font.Gotham,
+        Text = description,
+        TextColor3 = Theme.Muted,
+        TextSize = 11,
+        TextWrapped = true,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Top
+    }, card)
+end
 
-    local function Toggle(txt)
-        local state=false
+local function addToggle(title, description, defaultValue)
+    local enabled = defaultValue == true
+    local row = make(&quot;Frame&quot;, {
+        Size = UDim2.new(1, -4, 0, 58),
+        BackgroundColor3 = Theme.Panel2,
+        BorderSizePixel = 0
+    }, PageBody)
+    corner(row, 8)
 
-        local Row=Instance.new("Frame")
-        Row.Size=UDim2.new(1,-5,0,44)
-        Row.BackgroundColor3=C.Card
-        Row.Parent=Content
-        corner(Row,8)
+    make(&quot;TextLabel&quot;, {
+        BackgroundTransparency = 1,
+        Position = UDim2.fromOffset(12, 7),
+        Size = UDim2.new(1, -100, 0, 19),
+        Font = Enum.Font.GothamSemibold,
+        Text = title,
+        TextColor3 = Theme.Text,
+        TextSize = 12,
+        TextXAlignment = Enum.TextXAlignment.Left
+    }, row)
 
-        label(
-            Row,txt,
-            UDim2.new(1,-85,1,0),
-            UDim2.fromOffset(10,0),C.White,11
-        )
+    make(&quot;TextLabel&quot;, {
+        BackgroundTransparency = 1,
+        Position = UDim2.fromOffset(12, 28),
+        Size = UDim2.new(1, -100, 0, 20),
+        Font = Enum.Font.Gotham,
+        Text = description,
+        TextColor3 = Theme.Muted,
+        TextSize = 10,
+        TextXAlignment = Enum.TextXAlignment.Left
+    }, row)
 
-        local Switch=button(
-            Row,"TẮT",
-            UDim2.fromOffset(62,28),
-            UDim2.new(1,-69,.5,-14),
-            Color3.fromRGB(65,55,80)
-        )
+    local toggle = make(&quot;TextButton&quot;, {
+        Size = UDim2.fromOffset(48, 25),
+        Position = UDim2.new(1, -62, 0.5, -12),
+        BackgroundColor3 = enabled and Theme.Accent or Theme.Stroke,
+        Text = enabled and &quot;ON&quot; or &quot;OFF&quot;,
+        Font = Enum.Font.GothamBold,
+        TextColor3 = Theme.Text,
+        TextSize = 10,
+        AutoButtonColor = false
+    }, row)
+    corner(toggle, 13)
 
-        Switch.MouseButton1Click:Connect(function()
-            state=not state
-            Switch.Text=state and "BẬT" or "TẮT"
+    toggle.MouseButton1Click:Connect(function()
+        enabled = not enabled
+        toggle.Text = enabled and &quot;ON&quot; or &quot;OFF&quot;
+        tween(toggle, {
+            BackgroundColor3 = enabled and Theme.Accent or Theme.Stroke
+        }, 0.15)
+    end)
+end
 
-            TweenService:Create(
-                Switch,TweenInfo.new(.18),
-                {
-                    BackgroundColor3=state
-                    and C.Purple
-                    or Color3.fromRGB(65,55,80)
-                }
-            ):Play()
+local function addButton(title, description, callback)
+    local row = make(&quot;Frame&quot;, {
+        Size = UDim2.new(1, -4, 0, 58),
+        BackgroundColor3 = Theme.Panel2,
+        BorderSizePixel = 0
+    }, PageBody)
+    corner(row, 8)
 
-            Footer.Text=txt..(state and " : BẬT" or " : TẮT")
+    make(&quot;TextLabel&quot;, {
+        BackgroundTransparency = 1,
+        Position = UDim2.fromOffset(12, 7),
+        Size = UDim2.new(1, -115, 0, 19),
+        Font = Enum.Font.GothamSemibold,
+        Text = title,
+        TextColor3 = Theme.Text,
+        TextSize = 12,
+        TextXAlignment = Enum.TextXAlignment.Left
+    }, row)
+
+    make(&quot;TextLabel&quot;, {
+        BackgroundTransparency = 1,
+        Position = UDim2.fromOffset(12, 28),
+        Size = UDim2.new(1, -115, 0, 20),
+        Font = Enum.Font.Gotham,
+        Text = description,
+        TextColor3 = Theme.Muted,
+        TextSize = 10,
+        TextXAlignment = Enum.TextXAlignment.Left
+    }, row)
+
+    local button = make(&quot;TextButton&quot;, {
+        Size = UDim2.fromOffset(72, 28),
+        Position = UDim2.new(1, -84, 0.5, -14),
+        BackgroundColor3 = Theme.AccentDark,
+        Text = &quot;SELECT&quot;,
+        Font = Enum.Font.GothamBold,
+        TextColor3 = Theme.Text,
+        TextSize = 9,
+        AutoButtonColor = false
+    }, row)
+    corner(button, 7)
+    button.MouseButton1Click:Connect(callback or function() end)
+end
+
+local pages = {
+    &quot;Main&quot;, &quot;Combat&quot;, &quot;Movement&quot;, &quot;Auto Farm&quot;,
+    &quot;Teleport&quot;, &quot;Visuals&quot;, &quot;Misc&quot;, &quot;Settings&quot;, &quot;About&quot;
+}
+
+local function showPage(pageName)
+    PageTitle.Text = pageName
+    clearPage()
+
+    if pageName == &quot;Main&quot; then
+        addInfo(&quot;Welcome to DANHTINH HUP&quot;, &quot;Senden-inspired dark interface with red accents.&quot;)
+        addInfo(&quot;Build information&quot;, &quot;Readable Lua source • No Senden key • No obfuscation&quot;)
+        addInfo(&quot;Status&quot;, &quot;This build contains interface demonstrations only.&quot;)
+    elseif pageName == &quot;Combat&quot; then
+        addToggle(&quot;Combat panel demo&quot;, &quot;Visual toggle only; does not attack players or NPCs.&quot;, false)
+        addToggle(&quot;Combat indicator&quot;, &quot;Turns this menu indicator on or off only.&quot;, false)
+    elseif pageName == &quot;Movement&quot; then
+        addToggle(&quot;Movement panel demo&quot;, &quot;Visual toggle only; does not change character movement.&quot;, false)
+        addToggle(&quot;Movement indicator&quot;, &quot;Local interface state only.&quot;, false)
+    elseif pageName == &quot;Auto Farm&quot; then
+        addInfo(&quot;Auto Farm demo&quot;, &quot;Controls are placeholders. No farming, targeting, or gameplay automation is included.&quot;)
+        addToggle(&quot;Show Auto Farm option&quot;, &quot;Displays an ON/OFF state in this menu only.&quot;, false)
+    elseif pageName == &quot;Teleport&quot; then
+        addInfo(&quot;Teleport demo&quot;, &quot;No teleport or character-position modification is performed.&quot;)
+        addButton(&quot;Example location&quot;, &quot;UI button demonstration.&quot;, function()
+            PageSubtitle.Text = &quot;Example button selected&quot;
         end)
-    end
-
-    local function Home()
-        Section("👑 WELCOME TO DANHTINH")
-        Toggle("Neon Effects")
-        Toggle("Notifications")
-        Toggle("Show Player Info")
-    end
-
-    local function Combat()
-        Section("⚡ COMBAT")
-        Toggle("Auto Thunder (Demo)")
-        Toggle("Thunder Spam (Demo)")
-        Toggle("Auto Attack (Demo)")
-        Toggle("Fast Attack (Demo)")
-        Toggle("Auto Kill Titan (Demo)")
-    end
-
-    local function Movement()
-        Section("⚡ MOVEMENT")
-        Toggle("Super Speed (Demo)")
-        Toggle("High Jump (Demo)")
-        Toggle("No Clip (Demo)")
-        Toggle("Infinite Jump (Demo)")
-    end
-
-    local function Farm()
-        Section("☠ AUTO FARM")
-        Toggle("Auto Farm Titan (Demo)")
-        Toggle("Auto Farm Point (Demo)")
-        Toggle("Auto Farm XP (Demo)")
-        Toggle("Auto Collect Loot (Demo)")
-    end
-
-    local function Teleport()
-        Section("➤ TELEPORT")
-        Toggle("Location A (Demo)")
-        Toggle("Location B (Demo)")
-        Toggle("Location C (Demo)")
-    end
-
-    local function Misc()
-        Section("⚙ MISC")
-        Toggle("ESP Titan (Demo)")
-        Toggle("ESP Player (Demo)")
-        Toggle("Infinite Stamina (Demo)")
-        Toggle("Anti Stun (Demo)")
-    end
-
-    local function Settings()
-        Section("⚙ SETTINGS")
-        Toggle("Purple Theme")
-        Toggle("Sound Effects")
-        Toggle("Compact UI")
-    end
-
-    local function About()
-        Section("★ ABOUT")
-        label(
-            Content,
-            "DANHTINH PREMIUM V8.2\nMobile UI Edition\nUI demonstration only.",
-            UDim2.new(1,-5,0,90),
-            UDim2.new(),C.White,13
-        )
-    end
-
-    --==================================================
-    -- TAB BUTTONS
-    --==================================================
-
-    local Tabs={
-        {"Main",Home},
-        {"Combat",Combat},
-        {"Movement",Movement},
-        {"Auto Farm",Farm},
-        {"Teleport",Teleport},
-        {"Misc",Misc},
-        {"Setting giây",Settings},
-        {"About",About}
-    }
-
-    local Selected
-
-    local function OpenTab(tab)
-        Clear()
-        Selected=tab[1]
-        Footer.Text="DANHTINH PREMIUM | "..tab[1]
-
-        for _,v in ipairs(Side:GetChildren()) do
-            if v:IsA("TextButton") then
-                v.BackgroundColor3=C.Panel
-                v.TextColor3=C.Gray
-            end
-        end
-
-        for _,v in ipairs(Side:GetChildren()) do
-            if v:IsA("TextButton") and v.Text==tab[1] then
-                v.BackgroundColor3=C.Purple
-                v.TextColor3=C.White
-            end
-        end
-
-        tab[2]()
-    end
-
-    for _,tab in ipairs(Tabs) do
-        local b=button(
-            Side,tab[1],
-            UDim2.new(1,0,0,38),
-            UDim2.new(),C.Panel
-        )
-        b.TextXAlignment=Enum.TextXAlignment.Left
-        b.TextColor3=C.Gray
-
-        b.MouseButton1Click:Connect(function()
-            OpenTab(tab)
+    elseif pageName == &quot;Visuals&quot; then
+        addToggle(&quot;Visual option demo&quot;, &quot;Menu-only toggle; no ESP or player tracking.&quot;, false)
+        addToggle(&quot;Status indicator&quot;, &quot;Changes only the button state.&quot;, true)
+    elseif pageName == &quot;Misc&quot; then
+        addButton(&quot;Show notification&quot;, &quot;Displays a small local message.&quot;, function()
+            PageSubtitle.Text = &quot;DANHTINH HUP is running&quot;
         end)
+        addInfo(&quot;Compatibility&quot;, &quot;Designed as a simple Roblox LocalScript UI example.&quot;)
+    elseif pageName == &quot;Settings&quot; then
+        addToggle(&quot;Compact mode demo&quot;, &quot;Placeholder setting; layout remains unchanged.&quot;, false)
+        addToggle(&quot;Red accent&quot;, &quot;The interface uses the Senden-inspired red theme.&quot;, true)
+    elseif pageName == &quot;About&quot; then
+        addInfo(&quot;DANHTINH HUP x SENDEN STYLE&quot;, &quot;A clean UI remake inspired by the visual layout.&quot;)
+        addInfo(&quot;Key information&quot;, &quot;Only the original DANHTINH key is retained. No Senden key is used.&quot;)
+        addInfo(&quot;Source&quot;, &quot;Plain Lua. No Base64, no encoded payload, and no hidden loader.&quot;)
+        addInfo(&quot;Notice&quot;, &quot;Gameplay cheats, exploit functions, ESP, auto-kill, and auto-farm execution are not included.&quot;)
     end
-
-    OpenTab(Tabs[1])
-
-    --==================================================
-    -- MINIMIZE
-    --==================================================
-
-    local Mini=button(
-        GUI,"DH",
-        UDim2.fromOffset(50,50),
-        UDim2.new(0,15,.5,0)
-    )
-    Mini.Visible=false
-
-    Min.MouseButton1Click:Connect(function()
-        Main.Visible=false
-        Mini.Visible=true
-    end)
-
-    Mini.MouseButton1Click:Connect(function()
-        Main.Visible=true
-        Mini.Visible=false
-    end)
-
-    Close.MouseButton1Click:Connect(function()
-        GUI:Destroy()
-    end)
-
-    --==================================================
-    -- DRAG
-    --==================================================
-
-    local dragging=false
-    local dragStart,startPos
-
-    Header.InputBegan:Connect(function(input)
-        if input.UserInputType==Enum.UserInputType.Touch
-        or input.UserInputType==Enum.UserInputType.MouseButton1 then
-            dragging=true
-            dragStart=input.Position
-            startPos=Main.Position
-        end
-    end)
-
-    UIS.InputChanged:Connect(function(input)
-        if dragging and (
-            input.UserInputType==Enum.UserInputType.Touch
-            or input.UserInputType==Enum.UserInputType.MouseMovement
-        ) then
-            local delta=input.Position-dragStart
-            Main.Position=UDim2.new(
-                startPos.X.Scale,
-                startPos.X.Offset+delta.X,
-                startPos.Y.Scale,
-                startPos.Y.Offset+delta.Y
-            )
-        end
-    end)
-
-    UIS.InputEnded:Connect(function(input)
-        if input.UserInputType==Enum.UserInputType.Touch
-        or input.UserInputType==Enum.UserInputType.MouseButton1 then
-            dragging=false
-        end
-    end)
 end
 
---==================================================
--- KEY VALIDATION
---==================================================
+local selectedTab
 
-Unlock.MouseButton1Click:Connect(function()
-    if Input.Text==KEY then
-        Status.Text="KEY ACCEPTED!"
-        Status.TextColor3=C.Green
-        Unlock.Text="UNLOCKING..."
-        task.wait(.4)
-        OpenHub()
-    else
-        Status.Text="WRONG KEY!"
-        Status.TextColor3=C.Red
+for index, pageName in ipairs(pages) do
+    local tab = make(&quot;TextButton&quot;, {
+        Name = pageName .. &quot;Tab&quot;,
+        Size = UDim2.new(1, 0, 0, 34),
+        BackgroundColor3 = pageName == &quot;Main&quot; and Theme.AccentDark or Theme.Panel2,
+        Text = pageName,
+        Font = Enum.Font.GothamSemibold,
+        TextColor3 = Theme.Text,
+        TextSize = 11,
+        AutoButtonColor = false,
+        LayoutOrder = index
+    }, Sidebar)
+    corner(tab, 7)
+
+    tab.MouseButton1Click:Connect(function()
+        if selectedTab then
+            tween(selectedTab, {BackgroundColor3 = Theme.Panel2}, 0.12)
+        end
+        selectedTab = tab
+        tween(tab, {BackgroundColor3 = Theme.AccentDark}, 0.12)
+        showPage(pageName)
+    end)
+
+    if pageName == &quot;Main&quot; then
+        selectedTab = tab
+    end
+end
+
+showPage(&quot;Main&quot;)
+
+-- Drag window using the top bar.
+local dragging = false
+local dragStart
+local startPosition
+
+Top.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPosition = Main.Position
     end
 end)
 
-print("DANHTINH PREMIUM V8.2 LOADED")
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch
+    ) then
+        local delta = input.Position - dragStart
+        Main.Position = UDim2.new(
+            startPosition.X.Scale,
+            startPosition.X.Offset + delta.X,
+            startPosition.Y.Scale,
+            startPosition.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
+
+local minimized = false
+Minimize.MouseButton1Click:Connect(function()
+    minimized = not minimized
+    Sidebar.Visible = not minimized
+    Content.Visible = not minimized
+    Main.Size = minimized and UDim2.fromOffset(590, 48) or UDim2.fromOffset(590, 390)
+    Minimize.Text = minimized and &quot;+&quot; or &quot;—&quot;
+end)
+
+Close.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+print(&quot;[DANHTINH HUP] UI loaded. Senden key removed; plain Lua source.&quot;)
+</pre></main><script>async function copyCode(){const s=document.getElementById('code').innerText;try{await navigator.clipboard.writeText(s);document.getElementById('status').textContent=' Đã sao chép!'}catch(e){document.getElementById('status').textContent=' Không thể sao chép tự động; hãy chọn code và sao chép.'}}</script></body></html>
